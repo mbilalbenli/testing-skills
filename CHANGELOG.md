@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-24)
+
+- The plugin now installs in Muse Code. The skills are unchanged.
+
 ## 1.1.0 (2026-12-24)
 
 Fewer repeated logins in authenticated Web and Mobile test batches.

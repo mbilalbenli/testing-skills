@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 MARKETPLACE = "testing-skills"
 PLUGIN = "testing"
 AUTHOR = "Muhammed Bilal Benli"
@@ -32,7 +32,8 @@ def main():
     write(".claude-plugin/marketplace.json", {
         "name": MARKETPLACE, "owner": {"name": AUTHOR}, "metadata": {"description": SUMMARY, "version": VERSION},
         "plugins": [{"name": PLUGIN, "source": f"./{home}", "description": SUMMARY, "version": VERSION}]})
-    write(f"{home}/.claude-plugin/plugin.json", full)
+    # Muse Code reads this manifest too and accepts only a list here.
+    write(f"{home}/.claude-plugin/plugin.json", {**full, "skills": ["./skills/"]})
 
     write(".agents/plugins/marketplace.json", {
         "name": MARKETPLACE, "interface": {"displayName": "Testing Skills"},

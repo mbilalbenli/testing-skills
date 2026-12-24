@@ -1,6 +1,6 @@
 # Testing Skills
 
-Four agent skills that help coding agents run the right tests, once, without freezing the machine. They work in Claude Code, Codex, OpenCode and Antigravity.
+Four agent skills that help coding agents run the right tests, once, without freezing the machine. They work in Claude Code, Codex, OpenCode, Antigravity and Muse Code.
 
 | Skill | What it does |
 | --- | --- |
@@ -45,13 +45,20 @@ Add the catalog to `skills` in `~/.config/opencode/opencode.json`, then restart 
 }
 ```
 
-This needs OpenCode 2. The address follows `main`. To stay on one release, replace `main` with a tag such as `v1.1.0`.
+This needs OpenCode 2. The address follows `main`. To stay on one release, replace `main` with a tag such as `v1.1.1`.
+
+### Muse Code
+
+```sh
+muse plugins marketplace add testing-skills https://github.com/mbilalbenli/testing-skills
+muse plugins install testing@testing-skills
+```
 
 ### Any other client
 
 Copy the four folders in `plugins/testing/skills/` to the client's skill folder, for example `~/.agents/skills/`.
 
-Install them one way per client. OpenCode, Codex and Antigravity also read `~/.agents/skills`, so a copy there plus a plugin shows every skill twice.
+Install them one way per client. OpenCode, Codex, Antigravity and Muse Code also read `~/.agents/skills`, so a copy there plus a plugin shows every skill twice.
 
 ## Use
 
