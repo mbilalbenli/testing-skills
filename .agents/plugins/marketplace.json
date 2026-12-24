@@ -1,0 +1,20 @@
+{
+  "name": "testing-skills",
+  "interface": {
+    "displayName": "Testing Skills"
+  },
+  "plugins": [
+    {
+      "name": "testing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/testing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

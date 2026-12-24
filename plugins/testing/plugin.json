@@ -1,0 +1,6 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "testing",
+  "version": "1.0.0",
+  "description": "Run the right tests once: impact analysis, lean runs, E2E permission rules and a safe local test launcher."
+}

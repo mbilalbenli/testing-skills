@@ -1,0 +1,4 @@
+interface:
+  display_name: "TIA Support"
+  short_description: "Select affected tests from local edits through release"
+  default_prompt: "Use $tia-support to preview which tests my changes affect, explain why, and identify missing evidence without running tests."

@@ -1,0 +1,42 @@
+{
+  "skills": [
+    {
+      "name": "e2e-improvement-rules",
+      "version": "1.0.0-0d99978a9125",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "lean-test-runs",
+      "version": "1.0.0-48ca84a5ed11",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "test-run-bridge",
+      "version": "1.0.0-3e5587553e00",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "scripts/testrun.py",
+        "tests/test_testrun.py"
+      ]
+    },
+    {
+      "name": "tia-support",
+      "version": "1.0.0-273f0b9ead1c",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/audit.md",
+        "references/find-planner.md",
+        "references/map-sync.md",
+        "references/planner-design.md",
+        "references/staged-snapshot.md",
+        "scripts/audit_selection.py"
+      ]
+    }
+  ]
+}

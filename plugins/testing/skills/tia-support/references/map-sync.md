@@ -1,0 +1,5 @@
+# Synchronize local and CI observations
+
+- Start from a compatible trusted map. Check repository, revision or lineage, schema, recorder version, configuration and test inventory. Track local observations separately with their source snapshot. Use them to add candidates. A new link says a test may be relevant. It does not prove a pass.
+- When authorized to sync, rebase observations on the latest compatible map, merge positive links by test and dependency, and retain provenance. On conflicts, keep plausible consumers, flag the gap and seek independent confirmation. Never replace newer data with a stale local copy. Require trusted validation before promotion or narrowing. With a missing or incompatible map, fall back to discovery and conservative dependency analysis.
+- After verification, record eligible observations through existing project tooling. Investigate repeated broad selections, missed failures and invalid reuse using comparable runs. Track the cause and regression example. Keep sensitive data and local credentials out of shared artifacts.

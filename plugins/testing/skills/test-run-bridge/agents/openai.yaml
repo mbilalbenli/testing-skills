@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Run Bridge"
+  short_description: "Run local checks once, safely, and share the result"
+  default_prompt: "Use $test-run-bridge to check this machine's load, then run the outstanding local checks without repeating valid passes."

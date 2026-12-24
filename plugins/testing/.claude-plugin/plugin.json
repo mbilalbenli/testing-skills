@@ -1,0 +1,11 @@
+{
+  "name": "testing",
+  "version": "1.0.0",
+  "description": "Run the right tests once: impact analysis, lean runs, E2E permission rules and a safe local test launcher.",
+  "author": {
+    "name": "Muhammed Bilal Benli"
+  },
+  "repository": "https://github.com/mbilalbenli/testing-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}
