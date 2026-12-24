@@ -51,7 +51,17 @@ When building or reviewing a runner, preserve these behaviors.
 
 Use one coordinator for the batch. Check active runs before provisioning. Join compatible work, then verify its results. Reserve shared devices, mutable data and deployment targets through the project's locking mechanism. Isolate ports, data, browser profiles and output paths for parallel shards. Keep a bounded device budget in minutes and flows. Prefer isolated local or CI databases for broad coverage over a shared remote tunnel.
 
-Declare each scenario's start state. Start authentication flows clean. For opt-in reuse, bind sessions to environment, base URL, account and role, validate them cheaply and reset scenario data. Keep login secrets out of logs and artifacts.
+### Required preflight for role-based batches
+
+Before launching two or more authenticated checks or variants on Web or Mobile, including multiple checks for a single role, require both a dependency plan and working session reuse. Apply this across the selected checkpoint, including retries and shards. Splitting a batch into individual launches does not waive the requirement.
+
+1. Use the dependency analysis in `tia-support` to identify required ordering, compatible sessions, state changes and isolation boundaries. Compare feasible orders using available timings or estimated setup costs. Choose the shortest safe plan that preserves coverage, independent execution, resource locks and budgets.
+2. Confirm the actual runner can establish, validate and reuse each compatible session, isolate scenario data, and invalidate the session when necessary. Inspect scenario setup, nested flows and teardown for forced resets or repeated logins. A configuration flag alone is insufficient. Use existing implementation evidence or isolated runner checks before launching the batch.
+3. Preview the ordered groups, expected login count, reset reasons and estimated cost through the project planning workflow. If dependencies are unresolved or compatible checks cannot share sessions, **do not start the affected batch**. Report the gap and fix the setup within authorized scope. Continue independent permitted work. When no checks can safely share a session, document the specific reason for each isolated group before proceeding.
+
+If the project's rules forbid session reuse, for example by banning stored tokens or seeded browser storage, follow them. Record the rule as the reason, show the higher login count in the preview and run the checks with separate sign-ins. This is not a gap and does not block the batch.
+
+Start authentication tests clean. Preserve explicit sign-in, sign-out, account switching, revocation and fresh-claim checks when those transitions are under test. A screen requiring authentication alone does not justify a clean start. Follow `lean-test-runs` §6 for reuse and recovery. Keep credentials and session material out of logs and evidence.
 
 ## 5. Coordinate agents
 

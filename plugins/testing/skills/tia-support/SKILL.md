@@ -19,6 +19,12 @@ The current user request comes first, then the project's rules (`AGENTS.md`, `CL
 4. **For verification**, use the project's command for outstanding checks. Keep required format, type, lint, UI, smoke and release checks. Separate runs, valid reuse, mandatory repeats and outstanding work. Report failures and gaps independently.
 5. **Without a planner**, use the build tool's own affected listing where one exists (see [find-planner.md](references/find-planner.md)). Otherwise inspect the relevant diff, discovery, imports, contracts and callers directly. Include owning suites for unknown links. Explain uncertainty. Keep new infrastructure outside routine analysis.
 
+## Dependencies for role-based batches
+
+For multiple authenticated Web or Mobile checks or variants, include session dependencies in the impact plan before execution. Map each check to its actor, required authorization state, prerequisite data, mutations, cleanup and any transition that requires fresh authentication. Identify shared setup, ordering constraints, invalidation points and safe reuse groups. Include all actors in multi-account journeys. Do not make a test depend on an earlier test having passed.
+
+Provide these inputs to the required preflight in `e2e-improvement-rules` §4. Flag unknown dependencies as unresolved. Preserve the selected IDs, mandatory repeats and evidence requirements when optimizing execution order. Reusing a login supplies setup only and never counts as a test result.
+
 ## Select the right snapshot and policy
 
 Bind the diff, dependencies, inventory and execution to the same immutable target. If inputs change during a run, keep evidence tied to the original target and replan for the new one. Never modify the user's index or discard edits to obtain a snapshot.

@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Run the right tests once: impact analysis, lean runs, E2E permission rules and a safe local test launcher.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "testing",
       "source": "./plugins/testing",
       "description": "Run the right tests once: impact analysis, lean runs, E2E permission rules and a safe local test launcher.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

@@ -39,7 +39,11 @@ Exercise a transaction once per distinct behavior. For an appearance-only varian
 
 ## 6. Start from known state
 
-Create or reset isolated test data. A flow must work alone and in sequence. Reuse validated sessions only where the test allows it. Authentication tests start clean. Keep secrets and session material out of receipts.
+Apply the mandatory role-based batch preflight in `e2e-improvement-rules` §4 before launching multiple authenticated checks or variants. Reuse validated sessions by default for compatible checks, unless the project's rules forbid it. A flow must work alone and in sequence. Establish a session on demand when running alone.
+
+- Group by environment, base URL, platform and isolated browser or device context, account, role and effective permissions, including tenant where relevant. Authenticate once per compatible group. Reuse across screens, locales, themes and viewport sizes when these leave the session compatible.
+- Validate identity, permissions and freshness cheaply before reuse. Reset scenario data independently. Invalidate on logout, expiry, revocation or incompatible identity or permission changes. Re-establish only the affected session when allowed. Never hide a failed authentication assertion by signing in again.
+- Authentication tests start clean. Require a concrete behavioral, isolation or project-policy reason for each reset or repeated login. Report expected and actual login counts, deviations and reasons. Keep secrets and session material out of receipts.
 
 ## 7. Invalidate by behavior
 

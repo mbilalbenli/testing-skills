@@ -6,7 +6,7 @@ Four agent skills that help coding agents run the right tests, once, without fre
 | --- | --- |
 | `tia-support` | Test impact analysis. Finds which tests a change affects, explains why, and checks exactly what is staged before a commit. |
 | `lean-test-runs` | Picks the cheapest sufficient proof and sets the rules for reusing earlier passes. |
-| `e2e-improvement-rules` | Plans end-to-end, browser and device runs. It asks for permission where the project requires it and avoids duplicate runs. |
+| `e2e-improvement-rules` | Plans end-to-end, browser and device runs. It asks for permission where the project requires it and avoids duplicate runs and repeated logins. |
 | `test-run-bridge` | Launches a local check with a machine-wide lock, a timeout, a resource check and pass records that agents and worktrees share. |
 
 They ship as one plugin because they refer to each other. Project rules such as `AGENTS.md` and `CLAUDE.md` always take precedence over the skills.
@@ -45,7 +45,7 @@ Add the catalog to `skills` in `~/.config/opencode/opencode.json`, then restart 
 }
 ```
 
-This needs OpenCode 2. The address follows `main`. To stay on one release, replace `main` with a tag such as `v1.0.0`.
+This needs OpenCode 2. The address follows `main`. To stay on one release, replace `main` with a tag such as `v1.1.0`.
 
 ### Any other client
 
